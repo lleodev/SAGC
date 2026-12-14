@@ -19,8 +19,15 @@ namespace SAGC
 
         private void BtnLogin_Click(object sender, EventArgs e)
         {
-            CaixaDashBoard caixaDashBoard = new CaixaDashBoard();
-            caixaDashBoard.Show();
+            CaixaDashBoard DashBoard = new CaixaDashBoard();
+            DashBoard.Show();
+            this.Hide();
+        }
+
+        private void BtnAdmin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            AdminDashBoard Dashboard = new AdminDashBoard();
+            Dashboard.Show();
             this.Hide();
         }
     }
