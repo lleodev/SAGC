@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SAGC.Database;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -19,9 +20,22 @@ namespace SAGC
 
         private void BtnLogin_Click(object sender, EventArgs e)
         {
-            CaixaDashBoard DashBoard = new CaixaDashBoard();
-            DashBoard.Show();
-            this.Hide();
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                DataBase db = new DataBase();
+                db._init();
+                UserQuery user = new UserQuery();
+                user.Login(TxtUsername.Text.Trim(), TxtPassword.Text.Trim());
+                CaixaDashBoard DashBoard = new CaixaDashBoard();
+                DashBoard.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                this.Cursor = Cursors.Default;
+            }
         }
 
         private void BtnAdmin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

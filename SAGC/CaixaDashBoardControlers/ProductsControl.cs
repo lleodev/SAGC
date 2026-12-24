@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SAGC.Database;
+using SAGC.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -19,21 +21,21 @@ namespace SAGC
 
         private void ProductsControl_Load(object sender, EventArgs e)
         {
-            ListViewItem[] data = { 
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-                new ListViewItem(new string[] { "163726262", "Arroz Tio Lucas", "12000", "Pouco", "5Kg" }),
-            };
-            ProductList.Items.AddRange(data);
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                UserQuery user = new UserQuery();
+                List<Product> productList = user.GetAllProducts();
+                Product.UpdateListViewProduct(ProductList, productList);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao listar Produtos");
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+            }
         }
     }
 }
