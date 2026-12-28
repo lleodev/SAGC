@@ -70,5 +70,35 @@ namespace SAGC
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void BtnDone_Click(object sender, EventArgs e)
+        {
+            this.Cursor = Cursors.WaitCursor;
+            LoadingOverLay loading = new LoadingOverLay();
+            try
+            {
+                if (Sale.GetProducts().Count > 0)
+                {
+                    UserQuery user = new UserQuery();
+                    user.CreateSellChecOut();
+                    ProductList.Clear();
+                    Sale.ClearList();
+                    loading.StartPosition = FormStartPosition.CenterParent;
+                    loading.ShowDialog();
+                }
+                else
+                    MessageBox.Show("Nenhum produto escaneado!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro: Não foi possivel concluir a compra!"+ ex.Message);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                loading.HideDialog();
+                
+            }
+        }
     }
 }

@@ -64,7 +64,7 @@ namespace SAGC.Database
                                 reader["NAME"].ToString(),
                                 int.Parse(reader["PRICE"].ToString()),
                                 float.Parse(reader["WEIGHT"].ToString())
-                                );
+                            );
                             return product;
                         }
                         else
@@ -111,9 +111,54 @@ namespace SAGC.Database
             return productList;
         }
 
-        public void CreateSellChecOut(List<Product> products)
+        public void CreateSellChecOut()
         {
+            DataBase db = new DataBase();
 
+            using (SqlConnection conn = db._init())
+            {
+                conn.Open();
+                string query = @"INSERT INTO SALES (OPERATORID) 
+                                OUTPUT INSERTED.ID VALUES (@OPERATORID);";
+                string query2 = @"INSERT INTO CART (SALEID)
+                                  OUTPUT INSERTED.ID VALUES (@SALEID);";
+                string query3 = @"INSERT INTO PRODUCTS_CART (QUANTITY, PRODUCTID, CARTID) VALUES (@QUANTITY, @PRODUCTID, @CARTID);";
+                using (SqlTransaction transaction = conn.BeginTransaction())
+                {
+                    try
+                    {
+                        int saleid;
+                        using (SqlCommand cmd = new SqlCommand(query, conn, transaction))
+                        {
+                            cmd.Parameters.AddWithValue("@OPERATORID", Session.id);
+                            saleid = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+                        int cartid;
+
+                        using (SqlCommand cmd = new SqlCommand(query2, conn, transaction))
+                        {
+                            cmd.Parameters.AddWithValue("@SALEID", saleid);
+                            cartid = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+                        foreach (Product product in Sale.GetProducts())
+                        {
+                            using (SqlCommand cmd = new SqlCommand(query3, conn, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@PRODUCTID", product.Id);
+                                cmd.Parameters.AddWithValue("@CARTID", cartid);
+                                cmd.Parameters.AddWithValue("@QUANTITY", product.quant);
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+                        transaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
         }
     }
 }

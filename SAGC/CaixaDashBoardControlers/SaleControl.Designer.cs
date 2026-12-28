@@ -38,7 +38,7 @@
             this.Lbtotal = new System.Windows.Forms.Label();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.BtnDone = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -96,7 +96,7 @@
             this.panel1.Controls.Add(this.Lbtotal);
             this.panel1.Controls.Add(this.button3);
             this.panel1.Controls.Add(this.button2);
-            this.panel1.Controls.Add(this.button1);
+            this.panel1.Controls.Add(this.BtnDone);
             this.panel1.Location = new System.Drawing.Point(0, 497);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
@@ -140,18 +140,19 @@
             this.button2.Text = "Adicionar";
             this.button2.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // BtnDone
             // 
-            this.button1.BackColor = System.Drawing.Color.Green;
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.SystemColors.Control;
-            this.button1.Location = new System.Drawing.Point(889, 159);
-            this.button1.Margin = new System.Windows.Forms.Padding(4);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(177, 65);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "Concluir";
-            this.button1.UseVisualStyleBackColor = false;
+            this.BtnDone.BackColor = System.Drawing.Color.Green;
+            this.BtnDone.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnDone.ForeColor = System.Drawing.SystemColors.Control;
+            this.BtnDone.Location = new System.Drawing.Point(889, 159);
+            this.BtnDone.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnDone.Name = "BtnDone";
+            this.BtnDone.Size = new System.Drawing.Size(177, 65);
+            this.BtnDone.TabIndex = 0;
+            this.BtnDone.Text = "Concluir";
+            this.BtnDone.UseVisualStyleBackColor = false;
+            this.BtnDone.Click += new System.EventHandler(this.BtnDone_Click);
             // 
             // SaleControl
             // 
@@ -178,7 +179,7 @@
         private System.Windows.Forms.ColumnHeader productQuant;
         private System.Windows.Forms.ColumnHeader productweight;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button BtnDone;
         private System.Windows.Forms.Label Lbtotal;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button2;

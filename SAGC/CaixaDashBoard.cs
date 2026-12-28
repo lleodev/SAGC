@@ -14,6 +14,7 @@ namespace SAGC
 {
     public partial class CaixaDashBoard : Form
     {
+
         public CaixaDashBoard()
         {
             InitializeComponent();
